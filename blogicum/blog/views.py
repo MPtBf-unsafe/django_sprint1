@@ -1,7 +1,6 @@
 from django.shortcuts import render, Http404
 
-# Create your views here.
-
+# Заданные посты в переменной вместо базы аднных
 posts = [
     {
         'id': 0,
@@ -47,10 +46,12 @@ posts = [
 
 
 def index(request):
+    """Функция для отображения главной страницы с постами"""
     return render(request, 'blog/index.html', {'posts': reversed(posts)})
 
 
 def post_detail(request, id):
+    """Отображение страницы с подробной информацией о конкретном посте"""
     global posts
     is_post_exists = id in map(lambda p: p['id'], posts)
     if not is_post_exists:
@@ -61,4 +62,5 @@ def post_detail(request, id):
 
 
 def category_posts(request, category_slug):
+    """Отображение категории"""
     return render(request, 'blog/category.html', {'category': category_slug})
